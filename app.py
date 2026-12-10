@@ -3,7 +3,9 @@ from flask import Flask, render_template, request, redirect, session, url_for
 from database import init_db, get_tasks, add_task, update_task_status, get_report, edit_task, delete_task, get_task_by_id
 
 app = Flask(__name__)
-app.secret_key = os.environ["SECRET_KEY"]
+
+app.secret_key = os.environ.get("SECRET_KEY", "dev-fallback-key")
+
 
 init_db()
 
