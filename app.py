@@ -2,15 +2,15 @@ from flask import Flask, render_template, request, redirect, session, url_for
 from database import init_db, get_tasks, add_task, update_task_status, get_report, edit_task, delete_task, get_task_by_id
 
 app = Flask(__name__)
-app.secret_key = "phetogo2026secretkey123"
+app.secret_key = os.environ["SECRET_KEY"]
 
 init_db()
 
 USERS = {
-    "admin": "admin",
-    "Sihle": "phetogo2026",
-    "Kamo": "phetogo2026",
-    "manager": "manager123"
+    "admin": os.environ["ADMIN_PASSWORD"],
+    "Sihle": os.environ["SIHLE_PASSWORD"],
+    "Kamo": os.environ["KAMO_PASSWORD"],
+    "manager": os.environ["MANAGER_PASSWORD"],
 }
 
 @app.route("/", methods=["GET", "POST"])
