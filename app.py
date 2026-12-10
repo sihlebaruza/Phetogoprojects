@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, redirect, session, url_for
 from database import init_db, get_tasks, add_task, update_task_status, get_report, edit_task, delete_task, get_task_by_id
 
